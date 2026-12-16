@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRIPLE AI</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="/"><i><b></b><b></b><b></b></i>TRIPLE AI</a>
+  <span class="note">이 PC에서만 열리는 화면입니다</span>
+</header>
+<main class="wrap">
+  <section class="lead">
+    <canvas id="hero" aria-hidden="true"></canvas>
+    <h1>깊이 있는 고민,<br>다양한 시선과 토론이 필요할 때<br><em>AI 셋</em>과 함께해 보세요.</h1>
+    <p>직접 사회를 보며 셋에게 캐묻거나, 진행까지 AI에게 맡기고 두 AI가 맞붙는 것을 지켜보세요. 오간 말은 무대로도, 문서로도 볼 수 있습니다.</p>
+  </section>
+
+  <section class="stats" aria-label="지금까지">
+    <div><span class="label">연 회담</span><b id="s-all">0</b></div>
+    <div><span class="label">진행 중</span><b id="s-live">0</b></div>
+    <div><span class="label">읽은 토큰</span><b id="s-in">0</b></div>
+    <div><span class="label">쓴 토큰</span><b id="s-out">0</b></div>
+  </section>
+
+  <div class="cols">
+    <section aria-labelledby="h-open">
+      <div class="panel-h"><h2 id="h-open">회담 열기</h2><span class="label" id="calls"></span></div>
+      <p class="step"><i>1</i>어떤 회담인지 고르세요</p>
+      <div class="packs" id="packs" role="group" aria-label="어떤 회담인가"></div>
+      <div class="custom" id="custom" hidden>
+        <label class="f"><span><b>회담 이름 (없어도 됩니다)</b></span><input id="cu-title" type="text" placeholder="예: 점심 메뉴 끝장 토론"></label>
+        <div class="cu-row chair"><label class="f"><span><b>진행 자리</b></span><input id="cu-n-chair" type="text" placeholder="진행자"></label>
+          <label class="f"><span><b>어떤 진행자인가</b></span><textarea id="cu-s-chair" placeholder="비워 두면 중립 진행자. 예: 까칠한 편집장처럼 근거 없는 말은 바로 끊는다."></textarea></label></div>
+        <div class="cu-row"><label class="f"><span><b>왼쪽 자리</b></span><input id="cu-n-a" type="text" placeholder="가"></label>
+          <label class="f"><span><b>무엇을 주장하나</b></span><textarea id="cu-s-a" placeholder="예: 짜장면이 낫다는 쪽. 30년 중식 요리사의 말투로."></textarea></label></div>
+        <div class="cu-row"><label class="f"><span><b>오른쪽 자리</b></span><input id="cu-n-b" type="text" placeholder="나"></label>
+          <label class="f"><span><b>무엇을 주장하나</b></span><textarea id="cu-s-b" placeholder="예: 짬뽕이 낫다는 쪽. 숫자와 통계만 들이대는 분석가로."></textarea></label></div>
+        <label class="check"><input id="cu-verdict" type="checkbox"><span>진행자가 마지막에 <b>승부를 가린다</b> (끄면 조건별로 선만 긋습니다)</span></label>
+      </div>
+      <p class="step"><i>2</i>무엇을 따질지 적으세요</p>
+      <label class="f"><span><b>안건</b><i id="c-topic"></i></span>
+        <textarea id="topic" placeholder="무엇을 따져 볼지 적어 주세요. 처지와 숫자를 구체적으로 적을수록 양쪽이 제대로 맞붙습니다."></textarea></label>
+      <label class="f" id="f-opinion" hidden><span><b>내 의견 (없어도 됩니다)</b><i id="c-op"></i></span>
+        <textarea id="opinion" class="short" placeholder="적으면 AI 셋이 맞는 곳과 약한 곳을 가려 말합니다. 비워 두면 AI들의 생각부터 듣습니다."></textarea></label>
+      <label class="f"><span><b>자료 (없어도 됩니다)</b><i id="c-mat"></i></span>
+        <textarea id="materials" class="short" placeholder="양쪽이 함께 읽을 사실이나 기록"></textarea></label>
+      <p class="step"><i>3</i>자리마다 AI를 고르고 여세요</p>
+      <div class="seats3" id="seats"></div>
+      <p class="hint" id="hint"></p>
+      <div class="go"><button class="btn gold" id="send" type="button">회담 열기</button><button class="btn" id="send-doc" type="button">문서로 열기</button><span class="msg" id="msg" role="alert"></span></div>
+    </section>
+
+    <section aria-labelledby="h-list">
+      <div class="panel-h"><h2 id="h-list">지금까지의 회담</h2></div>
+      <input class="find" id="find" type="search" placeholder="안건 · 자료 · 발언에서 찾기" aria-label="지난 회담에서 찾기">
+      <div class="list" id="list"></div>
+    </section>
+  </div>
+
+  <p class="foot-ai">회담 글은 모두 AI가 만듭니다. 판단을 돕는 토론이며 사실이나 결과를 보장하지 않습니다. 법률 · 의료 · 투자 결정의 근거로 쓰지 마세요.</p>
+</main>
+<script src="/trinity.js"></script>
+<script src="/dash.js"></script>
+</body>
+</html>

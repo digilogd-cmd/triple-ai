@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRIPLE AI</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="/"><i><b></b><b></b><b></b></i>TRIPLE AI</a>
+  <a class="note" id="stage-link" href="/">회담장에서 보기</a> <a class="note" href="/">← 대시보드</a>
+</header>
+<main class="wrap">
+  <section class="top">
+    <div class="meta"><span class="chip" id="state">불러오는 중</span><span id="pack"></span><span id="when"></span></div>
+    <h1 id="topic"></h1>
+    <details class="mat" id="mat" hidden><summary>함께 읽은 자료</summary><pre id="materials"></pre></details>
+  </section>
+  <div class="tools"><div class="view" role="group" aria-label="보는 모양"><button type="button" id="v-doc">문서</button><button type="button" id="v-side">나란히</button></div>
+    <button type="button" id="copy">글 복사</button><a id="save" href="/">파일로 받기</a><span id="tool-msg" role="status"></span></div>
+  <div class="doc" id="doc" hidden><nav id="toc" aria-label="차례"></nav><div id="body" aria-live="polite"></div></div>
+  <ol class="steps" id="steps" aria-label="회담의 차례"></ol>
+  <div class="stage" id="stage" aria-label="세 자리"></div>
+  <div class="sheet" id="sheet" aria-live="polite"></div>
+  <p class="err" id="err" hidden></p>
+  <section class="askbox" id="askbox" aria-label="사회자 자리" hidden>
+    <b>내 차례입니다</b>
+    <textarea id="q" class="short" aria-label="물을 말" placeholder="더 물어볼 것을 적으세요. 엔터로 보내고, 줄바꿈은 Shift+엔터입니다"></textarea>
+    <div class="go"><select id="to" aria-label="누구에게"></select><button class="btn gold" id="ask" type="button">묻기</button><button class="btn" id="again" type="button" hidden>빠진 자리 다시 부르기</button><span class="msg" id="msg" role="alert"></span></div>
+    <details><summary>회담 끝내기</summary>
+      <textarea id="fin" class="short" aria-label="내 결론" placeholder="내 결론 (없어도 됩니다)"></textarea>
+      <div class="go"><select id="sumup" aria-label="요약"></select><button class="btn" id="end" type="button">끝내기</button></div></details>
+  </section>
+  <div class="foot"><span id="sum"></span><span>AI가 만든 글입니다(사회자의 말은 사람이 적었을 수 있습니다). 판단을 돕는 토론이며 결과를 보장하거나 예측하지 않습니다.</span></div>
+</main>
+<script src="/read.js"></script>
+</body>
+</html>

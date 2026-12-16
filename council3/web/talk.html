@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRIPLE AI</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/stage.css">
+</head>
+<body class="trio">
+<canvas id="trio-canvas" aria-hidden="true"></canvas>
+<div id="intro" aria-hidden="true"><span>THREE SEATS</span><strong>ONE TABLE</strong></div>
+<header class="top">
+ <div class="brand"><strong>TRIPLE AI</strong><span id="sub">진행자 하나, 맞서는 둘</span></div>
+ <div class="meta"><span class="live-chip" id="live"><i></i>LIVE</span><span class="badge" id="stage">대기</span><span class="meta-clock" id="count">0 / 0</span></div>
+</header>
+<aside class="tokens" id="tokens" aria-label="토큰 사용량"></aside>
+<p class="ai-note">AI가 만든 토론입니다 · 사실 판정이 아닙니다</p>
+<div id="labels"></div>
+<div class="ticks" id="ticks"></div>
+<section class="said still" id="said" aria-live="polite">
+ <div class="kicker" id="who">안건</div>
+ <p class="text" id="text">회의록을 불러오는 중입니다.</p>
+ <div class="pages" id="pages"></div>
+</section>
+<section class="desk" id="desk" aria-label="사회자 자리" hidden>
+ <div class="desk-h"><b>내 차례입니다</b><span id="desk-msg" role="status"></span><button type="button" id="again" hidden>다시 부르기</button></div>
+ <div id="desk-ask">
+  <textarea id="q" rows="2" aria-label="셋에게 물을 말" placeholder="더 물어볼 것을 적으세요. 예: 셋 다 놓친 게 뭐야?"></textarea>
+  <div class="desk-row"><div class="to" id="to" role="group" aria-label="누구에게 물을까"></div><button type="button" class="go" id="ask">묻기</button><button type="button" id="end">회담 끝내기</button></div>
+ </div>
+ <div id="desk-end" hidden>
+  <textarea id="fin" rows="2" aria-label="내 결론" placeholder="내 결론을 한 줄로 남기세요 (없어도 됩니다)"></textarea>
+  <div class="desk-row"><label>요약 <select id="sumup"></select></label><button type="button" class="go" id="endgo">끝내기</button><button type="button" id="endno">더 물어보기</button></div>
+ </div>
+</section>
+<footer class="bar"><button id="play">▶ 처음부터</button><button id="pause">⏸ 멈춤</button><button id="prev">◀</button><button id="next">▶</button><button id="fast" title="소리 없이 글자만 볼 때의 배속">1×</button><button id="voice" title="발언을 소리로 읽어 줍니다 (S 키). 브라우저에 들어 있는 음성을 씁니다.">🔇 소리</button><button id="vrate" title="읽어 주는 빠르기">말 1.0×</button><button id="desk-open" hidden title="재생을 건너뛰고 바로 묻습니다">✎ 바로 묻기</button><button id="clean" title="조작 단추를 숨깁니다 (H 키 · 나올 때는 Esc)">촬영 모드</button><a class="back" id="read" href="/">회의록 읽기</a><a class="back" href="/">← 대시보드</a><span class="note" id="note"></span></footer>
+<button id="unclean" type="button" title="촬영 모드를 끝냅니다 (Esc 또는 H)">✕ 촬영 모드 끝내기 · Esc</button>
+<script src="/trinity.js"></script>
+<script src="/stage.js"></script>
+</body>
+</html>
