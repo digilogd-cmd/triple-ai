@@ -20,6 +20,7 @@ import webbrowser
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from socketserver import TCPServer
 from urllib.parse import parse_qs, urlsplit
 
 from . import brains as B
@@ -285,6 +286,10 @@ class Handler(BaseHTTPRequestHandler):
 
 class Server(ThreadingHTTPServer):
     allow_reuse_address = os.name != 'nt'               # 윈도우에서는 켜 두면 같은 주소에 서버 둘이 겹쳐 뜬다
+
+    def server_bind(self):
+        TCPServer.server_bind(self)                     # 원래는 내 컴퓨터 이름을 네트워크에 묻는다. 맥에서 켜지는 데 30초 넘게 걸리고 허락 창이 떠서 묻지 않는다
+        self.server_name, self.server_port = self.server_address[:2]
 
 
 def serve(port=8721, data=None):

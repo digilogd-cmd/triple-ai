@@ -27,6 +27,14 @@ class Council3Test(unittest.TestCase):
             self.assertIn('하자는 쪽', text)
             self.assertIn('AI가 만든 글', text)
 
+    def test_server_starts_without_asking_the_network(self):
+        from unittest.mock import patch
+        from council3.server import Handler, Server
+        with patch('socket.getfqdn', side_effect=AssertionError('이름을 네트워크에 묻지 않는다')):
+            server = Server(('127.0.0.1', 0), Handler)
+        self.assertEqual(server.server_name, '127.0.0.1')
+        server.server_close()
+
     def test_close_is_not_a_verdict(self):
         for pack in PACKS:
             last = ask_for(pack, len(STAGES) - 1)
@@ -133,7 +141,8 @@ class Council3Test(unittest.TestCase):
 
     def test_api_brain_against_local_server(self):
         import os
-        from http.server import BaseHTTPRequestHandler, HTTPServer
+        from http.server import BaseHTTPRequestHandler
+        from council3.server import Server
 
         class Fake(BaseHTTPRequestHandler):
             def log_message(self, *a):
@@ -146,7 +155,7 @@ class Council3Test(unittest.TestCase):
                 self.send_header('Content-Length', str(len(body)))
                 self.end_headers()
                 self.wfile.write(body)
-        server = HTTPServer(('127.0.0.1', 0), Fake)
+        server = Server(('127.0.0.1', 0), Fake)
         threading.Thread(target=server.serve_forever, daemon=True).start()
         os.environ['COUNCIL3_API_KEY'] = 'test-only'
         try:

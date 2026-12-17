@@ -28,12 +28,13 @@ jobs:
           git archive --format=zip --prefix=triple-ai/ -o "$RUNNER_TEMP/t.zip" HEAD
           ditto -xk "$RUNNER_TEMP/t.zip" "$RUNNER_TEMP/새 폴더"
           ls -l "$RUNNER_TEMP/새 폴더/triple-ai/start.command"
+          t0=$(date +%s)
           open "$RUNNER_TEMP/새 폴더/triple-ai/start.command"
           for i in $(seq 1 40); do
             curl -fsS -m 5 -o /dev/null http://127.0.0.1:8721/ 2>/dev/null && break
             sleep 1
           done
-          echo "waited $i s"
+          echo "answered after $(( $(date +%s) - t0 )) s"
           curl -fsS -m 10 -o /dev/null -w "home %{http_code}\n" http://127.0.0.1:8721/
           curl -fsS -m 10 -o /dev/null -w "sample %{http_code}\n" "http://127.0.0.1:8721/read?id=20261216-222936"
           curl -fsS -m 20 http://127.0.0.1:8721/api/state | head -c 1500; echo
