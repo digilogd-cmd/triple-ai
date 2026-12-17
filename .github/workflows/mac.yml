@@ -1,11 +1,16 @@
 # Checks that TRIPLE AI starts on macOS. Run by hand from the Actions tab.
 name: mac
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS runner
+        default: macos-latest
 permissions:
   contents: read
 jobs:
   mac:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
