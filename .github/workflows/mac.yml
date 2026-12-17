@@ -39,19 +39,24 @@ jobs:
           curl -fsS -m 10 -o /dev/null -w "sample %{http_code}\n" "http://127.0.0.1:8721/read?id=20261216-222936"
           curl -fsS -m 20 http://127.0.0.1:8721/api/state | head -c 1500; echo
           ps ax | grep "[c]ouncil3.server"
-      - name: Screenshots over time
+      - name: Screenshots (ours and plain pages, Safari and Chrome)
         if: always()
         run: |
-          mkdir -p "$RUNNER_TEMP/shots"
-          for t in 10 30 60; do
-            sleep $([ $t = 10 ] && echo 10 || echo $(( t / 2 )))
-            screencapture -x "$RUNNER_TEMP/shots/home-$t.png" || true
-            ps -Ao %cpu,comm -r | head -5
+          S="$RUNNER_TEMP/shots"; mkdir -p "$S"
+          shot() { screencapture -x "$S/$1.png" || { sleep 3; screencapture -x "$S/$1.png" || true; }; }
+          U=http://127.0.0.1:8721
+          sleep 20; shot safari-home
+          open -a Safari "$U/read?id=20261216-222936"; sleep 15; shot safari-read
+          printf '<meta charset=utf-8><body style="background:#000;color:#fff;font:40px sans-serif"><h1>plain page 글자</h1>' > "$RUNNER_TEMP/plain.html"
+          open -a Safari "$RUNNER_TEMP/plain.html"; sleep 10; shot safari-plain
+          open -a Safari https://example.com; sleep 10; shot safari-example
+          osascript -e 'quit app "Safari"' || true
+          C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+          for x in "home /" "read /read?id=20261216-222936" "talk /talk?id=20261216-222936"; do
+            set -- $x
+            "$C" --user-data-dir="$RUNNER_TEMP/cp-$1" --no-first-run --no-default-browser-check --window-size=1000,650 "$U$2" >/dev/null 2>&1 &
+            p=$!; sleep 25; shot chrome-$1; kill $p; sleep 2
           done
-          open "http://127.0.0.1:8721/read?id=20261216-222936"; sleep 20
-          screencapture -x "$RUNNER_TEMP/shots/read.png" || true
-          open "http://127.0.0.1:8721/talk?id=20261216-222936"; sleep 30
-          screencapture -x "$RUNNER_TEMP/shots/talk.png" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
