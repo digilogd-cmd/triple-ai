@@ -1,0 +1,45 @@
+# Checks that TRIPLE AI starts on macOS. Run by hand from the Actions tab.
+name: mac
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versions
+        run: |
+          sw_vers; uname -m
+          which -a python3; python3 --version; /usr/bin/python3 --version
+      - name: Tests
+        run: python3 -m unittest discover -s tests -t .
+      - name: Tests with Apple's python3
+        run: /usr/bin/python3 -m unittest discover -s tests -t .
+      - name: Unzip like a downloaded copy and open start.command
+        run: |
+          mkdir "$RUNNER_TEMP/새 폴더"
+          git archive --format=zip --prefix=triple-ai/ -o "$RUNNER_TEMP/t.zip" HEAD
+          ditto -xk "$RUNNER_TEMP/t.zip" "$RUNNER_TEMP/새 폴더"
+          ls -l "$RUNNER_TEMP/새 폴더/triple-ai/start.command"
+          open "$RUNNER_TEMP/새 폴더/triple-ai/start.command"
+          for i in $(seq 1 40); do
+            curl -fsS -m 5 -o /dev/null http://127.0.0.1:8721/ 2>/dev/null && break
+            sleep 1
+          done
+          echo "waited $i s"
+          curl -fsS -m 10 -o /dev/null -w "home %{http_code}\n" http://127.0.0.1:8721/
+          curl -fsS -m 10 -o /dev/null -w "sample %{http_code}\n" "http://127.0.0.1:8721/read?id=20261216-222936"
+          curl -fsS -m 20 http://127.0.0.1:8721/api/state | head -c 1500; echo
+          ps ax | grep "[c]ouncil3.server"
+      - name: Screenshot
+        if: always()
+        run: sleep 8; screencapture -x "$RUNNER_TEMP/mac.png" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac-screen
+          path: ${{ runner.temp }}/mac.png
+          retention-days: 3
+          if-no-files-found: ignore
