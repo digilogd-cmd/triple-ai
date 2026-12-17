@@ -39,13 +39,23 @@ jobs:
           curl -fsS -m 10 -o /dev/null -w "sample %{http_code}\n" "http://127.0.0.1:8721/read?id=20261216-222936"
           curl -fsS -m 20 http://127.0.0.1:8721/api/state | head -c 1500; echo
           ps ax | grep "[c]ouncil3.server"
-      - name: Screenshot
+      - name: Screenshots over time
         if: always()
-        run: sleep 8; screencapture -x "$RUNNER_TEMP/mac.png" || true
+        run: |
+          mkdir -p "$RUNNER_TEMP/shots"
+          for t in 10 30 60; do
+            sleep $([ $t = 10 ] && echo 10 || echo $(( t / 2 )))
+            screencapture -x "$RUNNER_TEMP/shots/home-$t.png" || true
+            ps -Ao %cpu,comm -r | head -5
+          done
+          open "http://127.0.0.1:8721/read?id=20261216-222936"; sleep 20
+          screencapture -x "$RUNNER_TEMP/shots/read.png" || true
+          open "http://127.0.0.1:8721/talk?id=20261216-222936"; sleep 30
+          screencapture -x "$RUNNER_TEMP/shots/talk.png" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: mac-screen
-          path: ${{ runner.temp }}/mac.png
+          path: ${{ runner.temp }}/shots
           retention-days: 3
           if-no-files-found: ignore
