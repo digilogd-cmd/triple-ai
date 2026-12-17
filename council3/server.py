@@ -306,7 +306,7 @@ def main(argv=None):
         return 1
     print('3자 회담: http://127.0.0.1:%d  (끄려면 Ctrl+C)' % args.port, flush=True)
     if args.open:
-        webbrowser.open('http://127.0.0.1:%d' % args.port)
+        threading.Thread(target=webbrowser.open, args=('http://127.0.0.1:%d' % args.port,), daemon=True).start()   # 브라우저가 늦게 열려도 화면은 바로 답한다
     try:
         server.serve_forever()
     except KeyboardInterrupt:

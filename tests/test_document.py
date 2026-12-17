@@ -47,7 +47,7 @@ class DocumentTest(unittest.TestCase):
                 with urllib.request.urlopen(base + '/api/doc?id=20261215-091538') as r:
                     self.assertIn('council3-20261215-091538.md', r.headers['Content-Disposition'])
                     self.assertIn('## 결론부터', r.read().decode('utf-8'))
-                self.assertEqual(len(json.loads(urllib.request.urlopen(base + '/api/search?q=AI').read())), 2)
+                self.assertEqual(len(json.loads(urllib.request.urlopen(base + '/api/search?q=AI').read())), 3)
             finally:
                 server.shutdown()
                 server.server_close()

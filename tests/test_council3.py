@@ -162,7 +162,7 @@ class Council3Test(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             state = Room(tmp).state()
         self.assertEqual(state['totals']['all'], 0)
-        self.assertEqual(len([i for i in state['items'] if i['sample'] and i['done']]), 2)
+        self.assertEqual(len([i for i in state['items'] if i['sample'] and i['done']]), 3)
 
 
 if __name__ == '__main__':
